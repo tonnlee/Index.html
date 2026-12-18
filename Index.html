@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUMPKIN | 오늘의 작은 행운</title>
+<meta property="og:title" content="PUMPKIN | 오늘의 작은 행운">
+<meta property="og:description" content="오늘의 행운번호, 운세, 꿈해몽을 가볍게 확인해 보세요.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --cream:#f8f6ef;--green:#243d32;--muted:#788278;--orange:#d98b43;--line:#e8e4d9;--white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--green);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;letter-spacing:-0.02em;line-height:1.5}
+.wrap{max-width:720px;margin:auto;padding:28px 18px 64px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:0.12em;font-size:22px}
+.tag{color:var(--muted);font-size:13px;margin-top:4px}
+.hero{padding:28px 0 18px}
+.eyebrow{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:0.12em}
+.hero h1{font-size:30px;line-height:1.3;margin:10px 0 8px;letter-spacing:-0.03em}
+.hero p{color:var(--muted);margin:0;font-size:14px}
+.tabs{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:transparent;color:var(--green);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px 22px;margin:12px 0;box-shadow:0 8px 24px #283d320d}
+.panel h2{font-size:19px;margin:0 0 6px}
+.desc{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row-2{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:800;display:block}
+input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;font-size:14px;background:#fff;color:var(--green);margin:6px 0 12px;font-family:inherit}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button.primary{border:0;border-radius:12px;background:var(--orange);color:#fff;font-size:15px;font-weight:800;padding:13px 20px;cursor:pointer}
+button.secondary{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--green);font-size:13px;padding:10px 14px;font-weight:700;cursor:pointer}
+.game{padding:12px 0;border-bottom:1px solid var(--line)}
+.game:last-child{border:0}
+.game small{color:var(--muted);font-weight:700;font-size:12px}
+.numbers{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 0}
+.ball{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900}
+.ball.c1{background:#f9e7b2;color:#7a5400}.ball.c2{background:#d8ecf8;color:#1b4f72}.ball.c3{background:#f9d8d8;color:#7a1c1c}.ball.c4{background:#e6e4df;color:#444440}.ball.c5{background:#d9eed9;color:#1e5631}
+.result{background:#f8f6ef;border-radius:14px;padding:16px 18px;margin-top:16px;line-height:1.7;font-size:14px}
+.grid-fortune{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:520px){.grid-fortune{grid-template-columns:1fr}}
+.mini-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.mini-card b{display:block;font-size:12px;color:var(--orange);margin-bottom:4px}
+.ad-slot{margin-top:18px;border:1px dashed #d6d0c2;border-radius:14px;padding:14px;text-align:center;color:var(--muted);font-size:12px;background:#fcfbf7}
+.chip{border:1px solid var(--line);border-radius:999px;background:#fff;padding:7px 13px;font-size:13px;color:var(--green);cursor:pointer;margin:0 6px 6px 0}
+.hidden{display:none}
+.foot{font-size:11px;color:#92998f;text-align:center;margin-top:32px;line-height:1.7}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="brand"><span>🎃</span> PUMPKIN</div>
+    <div class="tag">오늘의 작은 행운 · 출석 <span id="streak">0</span>일</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">A LITTLE LUCK, EVERY DAY</div>
+    <h1>오늘도 좋은 일이<br>찾아올 거예요.</h1>
+    <p>가볍게 즐기는 오늘의 운세와 행운의 숫자</p>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="lotto">행운번호</button>
+    <button class="tab" data-tab="fortune">오늘의 운세</button>
+    <button class="tab" data-tab="dream">꿈해몽</button>
+  </nav>
+
+  <section id="lotto" class="panel">
+    <h2>오늘의 행운번호</h2>
+    <p class="desc">고정수(선택)를 반영해 5게임을 뽑습니다. 쉼표로 1~45 숫자를 입력하세요.</p>
+    <div class="row-2">
+      <div><label for="fixedNums">고정수 (최대 3개)</label><input id="fixedNums" placeholder="예: 7, 21"></div>
+      <div><label for="excludeNums">제외수 (선택)</label><input id="excludeNums" placeholder="예: 4, 13"></div>
+    </div>
+    <button class="primary" id="draw">행운번호 5게임 뽑기</button>
+    <div id="lottoResult"></div>
+    <div class="btn-row">
+      <button class="secondary" id="shareGames">카카오·공유하기</button>
+      <button class="secondary" id="save">저장하기</button>
+      <button class="secondary" id="showSaved">저장 보기</button>
+      <button class="secondary" id="clearSaved">비우기</button>
+    </div>
+    <div id="saved" class="result hidden"></div>
+    <div class="ad-slot">제휴·배너 영역 (실서비스 시 애드센스/제휴 코드 삽입)</div>
+  </section>
+
+  <section id="fortune" class="panel hidden">
+    <h2>나의 오늘의 운세</h2>
+    <p class="desc">생년월일 기준 총운·금전·관계·행운 시간대를 확인합니다.</p>
+    <label for="birth">생년월일</label>
+    <input id="birth" type="date">
+    <button class="primary" id="getFortune">오늘의 운세 보기</button>
+    <div id="fortuneResult" class="result hidden"></div>
+  </section>
+
+  <section id="dream" class="panel hidden">
+    <h2>어떤 꿈을 꾸셨나요?</h2>
+    <p class="desc">키워드를 선택하거나 직접 입력해 보세요.</p>
+    <div id="dreamChoices"></div>
+    <label for="dreamInput">꿈 키워드</label>
+    <input id="dreamInput" placeholder="예: 큰 물고기를 잡는 꿈">
+    <button class="primary" id="getDream">꿈풀이 보기</button>
+    <div id="dreamResult" class="result hidden"></div>
+  </section>
+
+  <footer class="foot">PUMPKIN · 운세·꿈풀이는 참고용 콘텐츠이며 당첨을 보장하지 않습니다.</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const SITE_URL=(location.protocol.startsWith('http')?location.href.split('#')[0]:'https://your-domain.com');
+
+function safeReadStorage(key,fallback){
+  try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback;}
+  catch(e){return fallback;}
+}
+
+(function initStreak(){
+  try{
+    const today=new Date().toISOString().slice(0,10);
+    const last=localStorage.getItem('pumpkinLastVisit');
+    let count=Number(localStorage.getItem('pumpkinStreak')||'0')||0;
+    if(last!==today){
+      const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+      count=last===yesterday?count+1:1;
+      localStorage.setItem('pumpkinLastVisit',today);
+      localStorage.setItem('pumpkinStreak',String(count));
+    }
+    $('streak').textContent=count;
+  }catch(e){
+    $('streak').textContent='1';
+  }
+})();
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+  ['lotto','fortune','dream'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));
+}));
+
+async function shareText(title,text){
+  const fullText=`${text}\n\n👉 PUMPKIN 바로가기\n${SITE_URL}`;
+  if(navigator.share){
+    try{
+      await navigator.share({title,text:fullText});
+      return;
+    }catch(e){
+      if(e&&e.name==='AbortError')return;
+    }
+  }
+  if(navigator.clipboard?.writeText){
+    try{
+      await navigator.clipboard.writeText(fullText);
+      alert('카카오톡에 붙여넣을 수 있도록 복사했어요!');
+      return;
+    }catch(e){}
+  }
+  prompt('아래 내용을 복사해 카카오톡에 붙여넣으세요.',fullText);
+}
+
+function formatLottoShare(games){
+  const lines=games.map((g,i)=>`${i+1}) ${g.map(n=>String(n).padStart(2,'0')).join(' · ')}`);
+  return `🎃 PUMPKIN 오늘의 행운번호\n${lines.join('\n')}`;
+}
+
+function formatFortuneShare({score,money,rel,time,luckyNum}){
+  return [
+    `🎃 PUMPKIN 오늘의 운세 (행운 지수 ${score}점)`,
+    `· 금전운: ${money}`,
+    `· 대인운: ${rel}`,
+    `· 행운 시간: ${time} / 행운 번호: ${luckyNum}번`
+  ].join('\n');
+}
+
+let latest=[];
+let latestFortune=null;
+const ballClass=n=>n<=10?'c1':n<=20?'c2':n<=30?'c3':n<=40?'c4':'c5';
+function parseNums(str){
+  return [...new Set(str.split(',').map(s=>Number(s.trim())).filter(n=>Number.isInteger(n)&&n>=1&&n<=45))];
+}
+function drawOne(fixed,exclude){
+  const base=fixed.filter(n=>!exclude.includes(n)).slice(0,3);
+  const pool=Array.from({length:45},(_,i)=>i+1).filter(n=>!exclude.includes(n)&&!base.includes(n));
+  const picked=[...base];
+  while(picked.length<6&&pool.length){
+    const idx=Math.floor(Math.random()*pool.length);
+    picked.push(pool.splice(idx,1)[0]);
+  }
+  return picked.sort((a,b)=>a-b);
+}
+function showGames(games){
+  $('lottoResult').innerHTML=games.map((g,i)=>
+    `<div class="game"><small>${i+1}게임</small><div class="numbers">${g.map(n=>`<span class="ball ${ballClass(n)}">${n}</span>`).join('')}</div></div>`
+  ).join('');
+}
+$('draw').onclick=()=>{
+  const fixed=parseNums($('fixedNums').value);
+  const exclude=parseNums($('excludeNums').value);
+  latest=Array.from({length:5},()=>drawOne(fixed,exclude));
+  showGames(latest);
+};
+$('shareGames').onclick=()=>{
+  if(!latest.length)return alert('먼저 번호를 뽑아주세요.');
+  shareText('PUMPKIN 오늘의 행운번호',formatLottoShare(latest));
+};
+$('save').onclick=()=>{
+  if(!latest.length)return alert('먼저 번호를 뽑아주세요.');
+  const all=safeReadStorage('pumpkinGames',[]);
+  all.unshift({date:new Date().toLocaleDateString('ko-KR'),games:latest});
+  try{
+    localStorage.setItem('pumpkinGames',JSON.stringify(all.slice(0,20)));
+    alert('저장했어요.');
+  }catch(e){
+    alert('브라우저 저장소 공간이 부족하거나 차단되어 있어요.');
+  }
+};
+$('showSaved').onclick=()=>{
+  const all=safeReadStorage('pumpkinGames',[]);
+  const box=$('saved');box.classList.remove('hidden');
+  box.innerHTML=all.length?all.map(x=>`<b>${x.date}</b>`+x.games.map(g=>`<div>${g.join(' · ')}</div>`).join('')).join('<hr>'):'저장한 번호가 없어요.';
+};
+$('clearSaved').onclick=()=>{
+  try{localStorage.removeItem('pumpkinGames');}catch(e){}
+  $('saved').innerHTML='저장한 번호가 없어요.';
+};
+
+const moneyMsg=['지출 통제가 성과로 이어지는 날','작은 비교 쇼핑이 유리한 날','충동구매만 피하면 무난한 날','현금 흐름 점검에 좋은 날'];
+const relMsg=['짧은 안부가 좋은 연결이 됩니다','경청이 오해를 줄여줍니다','약속 시간을 여유 있게 잡으세요','조언보다 공감이 통하는 날'];
+const timeSlots=['오전 9~11시','낮 12~2시','오후 4~6시','밤 8~10시'];
+$('getFortune').onclick=()=>{
+  const v=$('birth').value;if(!v)return alert('생년월일을 입력해주세요.');
+  const d=new Date(v+'T00:00:00'),t=new Date();
+  const s=d.getFullYear()+d.getMonth()+d.getDate()+t.getFullYear()+t.getMonth()+t.getDate();
+  latestFortune={
+    score:72+(s%25),
+    money:moneyMsg[s%moneyMsg.length],
+    rel:relMsg[s%relMsg.length],
+    time:timeSlots[s%timeSlots.length],
+    luckyNum:(s%45)+1
+  };
+  const box=$('fortuneResult');box.classList.remove('hidden');
+  box.innerHTML=`<b>오늘의 행운 지수: ${latestFortune.score}점</b>
+    <div class="grid-fortune">
+      <div class="mini-card"><b>금전운</b>${latestFortune.money}</div>
+      <div class="mini-card"><b>대인운</b>${latestFortune.rel}</div>
+      <div class="mini-card"><b>행운 시간대</b>${latestFortune.time}</div>
+      <div class="mini-card"><b>행운 번호</b>${latestFortune.luckyNum}번</div>
+    </div>
+    <div class="btn-row"><button class="secondary" id="shareFortune">카카오·공유하기</button></div>`;
+  $('shareFortune').onclick=()=>shareText('PUMPKIN 오늘의 운세',formatFortuneShare(latestFortune));
+};
+
+const dreamData=[['뱀','변화·기회'],['돼지','재물·풍요'],['물고기','성과·가능성'],['돈','성취·긴장'],['이빨','관계·변화'],['불','에너지·열정']];
+$('dreamChoices').innerHTML=dreamData.map(x=>`<button class="chip" data-k="${x[0]}">${x[0]}</button>`).join('');
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('dreamInput').value=b.dataset.k+' 꿈'});
+$('getDream').onclick=()=>{
+  const q=$('dreamInput').value.trim();if(!q)return alert('키워드를 입력하세요.');
+  const hit=dreamData.find(x=>q.includes(x[0]));
+  const summary=hit?`${hit[1]} 상징으로 자주 풀이됩니다.`:'장면의 감정선이 핵심입니다. 최근 신경 쓰인 일을 돌아보세요.';
+  const box=$('dreamResult');box.classList.remove('hidden');
+  box.innerHTML=`<b>“${q}”</b><br>${summary}
+    <div class="btn-row"><button class="secondary" id="shareDream">카카오·공유하기</button></div>`;
+  $('shareDream').onclick=()=>shareText('PUMPKIN 꿈해몽',`🎃 PUMPKIN 꿈해몽 · “${q}”\n· 풀이: ${summary}`);
+};
+</script>
+</body>
+</html>
